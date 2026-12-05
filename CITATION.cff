@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "How Can Driving World Models Do Counterfactual Prediction?"
+message: "If you use this benchmark or code, please cite our paper."
+authors:
+  - family-names: Zhang
+    given-names: Jiaru
+  - family-names: Cui
+    given-names: Can
+  - family-names: Xu
+    given-names: Yi
+  - family-names: Ye
+    given-names: Xin
+  - family-names: Zhang
+    given-names: Ruqi
+  - family-names: Wang
+    given-names: Ziran
+keywords:
+  - counterfactual prediction
+  - driving world models
+  - autonomous driving
+  - causal inference
+  - CARLA benchmark
+license: MIT
+repository-code: "https://github.com/lan-qing/DrivingWM-CF"
+url: "https://arxiv.org/abs/2608.11601"

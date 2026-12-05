@@ -1,0 +1,25 @@
+diff --git a/models/model.py b/models/model.py
+index a46bc3d..339fd32 100644
+--- a/models/model.py
++++ b/models/model.py
+@@ -176,7 +176,7 @@ class TrainTransformers(nn.Module):
+         return out
+ 
+     @torch.no_grad()
+-    def generate_gt_pose_gt_yaw(self, token, feature, pose, yaw, pose_gt, yaw_gt, vqvae_codebook, sampling_mtd = None, temperature_k = 1.0, top_k = 0, temperature_p = 1.0, top_p = 0):
++    def generate_gt_pose_gt_yaw(self, token, feature, pose, yaw, pose_gt, yaw_gt, vqvae_codebook, sampling_mtd = None, temperature_k = 1.0, top_k = 0, temperature_p = 1.0, top_p = 0, clamp_mask = None, clamp_indices = None):
+         self.model.eval()
+         posedrop_input_flag = torch.isinf(pose[:, 0, 0])    
+         pose_indices = poses_to_indices(pose, self.pose_x_vocab_size, self.pose_y_vocab_size) 
+@@ -199,6 +199,11 @@ class TrainTransformers(nn.Module):
+                 idx_next = pk_sampling(logits, temperature_k = temperature_k, top_k = top_k, temperature_p = temperature_p, top_p = top_p)
+             else:
+                 idx_next = logits.argmax(dim=-1)
++            # evidence clamping (counterfactual transport harmonization): token
++            # positions covered by transported evidence are fixed to the
++            # tokenized composite; the model generates only the rest.
++            if clamp_mask is not None and bool(clamp_mask[i]):
++                idx_next = clamp_indices[:, i:i+1]
+             predict_indices.append(idx_next)
+             tmp_tokens = vqvae_codebook(idx_next)
+             if new_tokens is not None:

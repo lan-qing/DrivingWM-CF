@@ -1,0 +1,25 @@
+# macOS / OS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Dataset & evaluation outputs (downloaded/generated locally)
+data/
+evaluations/
+catalogs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npz
+
+# Keep README figure assets tracked
+!assets/**
