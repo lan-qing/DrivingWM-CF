@@ -43,6 +43,8 @@ where $`s`$ is the frame-averaged cosine similarity of frozen DINOv2 or CLIP emb
   <img src="assets/overview.png" width="98%" alt="Overview of our four-stage counterfactual prediction pipeline">
 </p>
 
+We hope this work draws attention to the gap and motivates better counterfactual prediction methods for driving world models.
+
 ## Layout
 
 ```
