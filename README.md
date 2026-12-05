@@ -21,7 +21,7 @@ Standard practice feeds the model only the shared history $`H`$ and the alternat
 p(Y \mid H, a') = \int p(Y \mid w, a')\, p(w \mid H)\, dw \qquad \text{vs.} \qquad p(Y_{a'} \mid H, F^+) = \int p(Y \mid w, a')\, p(w \mid H, F^+)\, dw.
 ```
 
-Because direct prediction infers the world $`w`$ from $`H`$ alone, it mixes over $`p(w \mid H)`$ and omits or misplaces episode-specific events revealed only in $`F^+`$ (such as an occluded vehicle emerging from a side street or an adjacent car cutting in). A rung-3 counterfactual prediction follows the three-step recipe of **abduction, action, and prediction**. Letting $`G`$ denote the mechanism that maps the world $`w`$ and an action to an outcome (so the observation arose as $`F^+ = G(w, a_{\mathrm{obs}})`$):
+Because direct prediction infers the world $`w`$ from $`H`$ alone, it mixes over $`p(w \mid H)`$ and ignores any information revealed only in $`F^+`$ (such as an occluded vehicle emerging from a side street or an adjacent car cutting in). A rung-3 counterfactual prediction follows the three-step recipe of **abduction, action, and prediction**. Letting $`G`$ denote the mechanism that maps the world $`w`$ and an action to an outcome (so the observation arose as $`F^+ = G(w, a_{\mathrm{obs}})`$):
 
 ```math
 \underbrace{w \sim p(w \mid H, F^+)}_{\text{abduction}} \;\longrightarrow\; \underbrace{a'}_{\text{action}} \;\longrightarrow\; \underbrace{Y_{a'} = G(w, a')}_{\text{prediction}}.
