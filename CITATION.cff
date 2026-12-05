@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 title: "How Can Driving World Models Do Counterfactual Prediction?"
-message: "If you use this benchmark or code, please cite our paper."
+message: "If you use this benchmark or code, please cite our AAAI 2027 paper."
+type: software
 authors:
   - family-names: Zhang
     given-names: Jiaru
@@ -23,3 +24,23 @@ keywords:
 license: MIT
 repository-code: "https://github.com/lan-qing/DrivingWM-CF"
 url: "https://arxiv.org/abs/2608.11601"
+preferred-citation:
+  type: conference-paper
+  title: "How Can Driving World Models Do Counterfactual Prediction?"
+  authors:
+    - family-names: Zhang
+      given-names: Jiaru
+    - family-names: Cui
+      given-names: Can
+    - family-names: Xu
+      given-names: Yi
+    - family-names: Ye
+      given-names: Xin
+    - family-names: Zhang
+      given-names: Ruqi
+    - family-names: Wang
+      given-names: Ziran
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  conference:
+    name: "AAAI Conference on Artificial Intelligence"
+  year: 2027
