@@ -78,7 +78,7 @@ We hope this work draws attention to the gap and motivates better counterfactual
 └── dw_adapter/                         # Frozen DrivingWorld (autoregressive VQ) direct B & Complete stage
     ├── adapt_scripted_for_dw.py        # Stages benchmark cases for DrivingWorld's loader
     ├── gen_videovq_conf_carla.py       # DrivingWorld CARLA inference configuration
-    ├── model_clamp.patch               # 6-line optional VQ token-clamping patch
+    ├── model_clamp.patch               # 6-line VQ token-clamping hook (required for Complete)
     ├── test_carla_b0.py                # Direct prediction B on DrivingWorld
     ├── harmonize_transport_dw.py       # Token-clamped autoregressive completion
     └── data_carla/dataset_carla.py     # CARLA sequence dataset wrapper
@@ -121,7 +121,7 @@ data/scripted_benchmark/dataset/cases/<case_id>/
 └── meta.json                           # Synchronized trajectories, poses & scenario spec
 ```
 
-Frames `000..014` form the shared history $`H`$; frames `015..024` form the $`10`$-frame prediction window. To evaluate any world model on the benchmark, write its predicted window frames to `evaluations/<model_name>/<case_id>/pred_00..09.png` and run `benchmark/score_semantic.py --wm <model_name>`.
+Frames `000..014` form the shared history $`H`$; frames `015..024` form the $`10`$-frame prediction window. To evaluate any world model on the benchmark, write its predicted window frames to `$SCRIPTED_BENCHMARK_DATA/evaluations/<model_name>/<case_id>/pred_00..09.png` (default `data/scripted_benchmark/evaluations/...`) and run `python benchmark/score_semantic.py --wm <model_name>`.
 
 To regenerate or extend the benchmark in CARLA 0.9.15, run `benchmark/discover_all_scenarios.py` to discover map placements, followed by `benchmark/scripted_scenario_runner.py` with the CARLA server already on the catalog's map (use `--filter-town` when a catalog spans several towns; the runner refuses to capture if the loaded map does not match).
 
@@ -140,7 +140,7 @@ All outputs are written to `$SCRIPTED_BENCHMARK_DATA/evaluations/<name>/<case_id
 
 1. **Direct prediction `B`:**
    - **Vista** (writes `evaluations/vista/`): copy `vista_adapter/*` into the Vista repository root, then run `python save_B_benchmark.py` there.
-   - **DrivingWorld** (writes `evaluations/drivingworld/`): inside the DrivingWorld repository, apply the optional 6-line clamping hook (`git apply $CF_ROOT/dw_adapter/model_clamp.patch`), copy `dw_adapter/gen_videovq_conf_carla.py` into `configs/drivingworld_v1/` and the remaining `dw_adapter/` files (including `data_carla/`) into `tools/`, then run:
+   - **DrivingWorld** (writes `evaluations/drivingworld/`): inside the DrivingWorld repository, apply the 6-line clamping hook (`git apply $CF_ROOT/dw_adapter/model_clamp.patch`; it leaves direct prediction unchanged and is required by the Complete stage in Step 3), copy `dw_adapter/gen_videovq_conf_carla.py` into `configs/drivingworld_v1/` and the remaining `dw_adapter/` files (including `data_carla/`) into `tools/`, then run:
      ```bash
      python tools/adapt_scripted_for_dw.py --dw-root /tmp/scripted_dw_in
      python tools/test_carla_b0.py \
