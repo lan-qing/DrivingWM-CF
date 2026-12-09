@@ -8,12 +8,16 @@
 Official benchmark and method implementation for **"How Can Driving World Models Do Counterfactual Prediction?"** (*Jiaru Zhang, Can Cui, Yi Xu, Xin Ye, Ruqi Zhang, Ziran Wang*).
 
 <p align="center">
-  <img src="assets/teaser.png" width="100%" alt="Counterfactual prediction vs. direct action-conditioned prediction">
+  <img src="assets/demo.gif" width="100%" alt="Direct prediction misses a car that the recorded log shows emerging; our training-free pipeline recovers it">
 </p>
 
 ## Overview
 
 Driving world models are widely treated as counterfactual simulators for recorded driving logs: given an observed episode, they are queried with an alternative ego trajectory $`a'`$ (e.g., accelerating or braking to a stop) to ask *what would have happened*.
+
+<p align="center">
+  <img src="assets/teaser.png" width="100%" alt="Counterfactual prediction vs. direct action-conditioned prediction">
+</p>
 
 Standard practice feeds the model only the shared history $`H`$ and the alternative action $`a'`$, sampling a **direct prediction** $`B \sim p(Y \mid H, a')`$. However, in counterfactual analysis, the **factual continuation** $`F^+`$ after the shared history is already observed evidence about the realized episode. In Pearl's causal hierarchy, direct prediction and counterfactual prediction target two distinct quantities:
 
@@ -53,7 +57,7 @@ We hope this work draws attention to the gap and motivates better counterfactual
 ├── LICENSE
 ├── CITATION.cff
 ├── requirements.txt
-├── assets/                             # Paper figures used in this README
+├── assets/                             # Demo GIF and paper figures used in this README
 ├── benchmark/                          # Matched CARLA counterfactual benchmark
 │   ├── benchmark.py                    # Model-agnostic dataset API & case enumeration
 │   ├── discover_all_scenarios.py       # Placement discovery across CARLA maps
